@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(17, 24, 39, 0.75);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-cyan: #06b6d4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            padding-top: 76px;
+            overflow-x: hidden;
+        }
+
+        .custom-navbar {
+            background: rgba(9, 13, 22, 0.85) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: #ffffff !important;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            margin: 0 6px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent) !important;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            color: #042f2e !important;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 18px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .hero-section {
+            position: relative;
+            padding: 80px 0 90px;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .badge-pill-custom {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        .hero-heading {
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #34d399, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtext {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-top: 18px;
+            max-width: 500px;
+        }
+
+        .hero-img-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .section-divider {
+            border-top: 1px solid var(--border-subtle);
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+        }
+
+        .about-description {
+            max-width: 680px;
+            margin: 18px auto 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.02rem;
+            line-height: 1.75;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 28px 22px;
+            height: 100%;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(16, 185, 129, 0.12);
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .click-hint {
+            font-size: 0.8rem;
+            color: #34d399;
+            font-weight: 600;
+        }
+
+        .highlights-bar {
+            margin-top: 40px;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .modal-content {
+            background-color: #111827;
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            color: #f8fafc;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            color: #042f2e;
+            border-bottom: none;
+            border-top-left-radius: 17px;
+            border-top-right-radius: 17px;
+        }
+
+        .modal-title {
+            font-weight: 800;
+        }
+
+        .contact-card {
+            max-width: 560px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .contact-field {
+            margin-bottom: 20px;
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .contact-field input,
+        .contact-field textarea {
+            width: 100%;
+            background: rgba(9, 13, 22, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 12px 15px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .contact-field input:focus,
+        .contact-field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+        }
+
+        .nameErr, .emailErr, .msgErr {
+            color: #f87171;
+            font-size: 0.82rem;
+            margin-top: 5px;
+            margin-bottom: 0;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 28px 0;
+            color: #64748b;
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">💰 Smart Expense Tracker</a>
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto align-items-lg-center mb-2 mb-lg-0" id="list">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#About">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item" id="registerNav">
+                        <a class="nav-link" href="./register.html">Register</a>
+                    </li>
+                    <li class="nav-item" id="loginNav">
+                        <a class="nav-link" href="./login.html">Login</a>
+                    </li>
+                    <li class="nav-item" id="welcomeNav" style="display: none;">
+                        <span class="nav-link text-info fw-bold" id="welcomeUser"></span>
+                    </li>
+                    <li class="nav-item" id="logoutNav" style="display: none;">
+                        <button class="nav-link btn btn-link text-danger" id="logoutBtn">Logout</button>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <button class="btn btn-accent" id="expenseBtn" onclick="window.location.href='expense.html'">
+                            Expense Tracker →
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="hero-section" id="home">
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="badge-pill-custom">✨ Why Choose Smart Expense Tracker?</span>
+                    <h1 class="hero-heading">
+                        Track Every Rupee <span class="gradient-text">Smarter.</span>
+                    </h1>
+                    <p class="hero-subtext">
+                        Easily manage your income and expenses with powerful features. Stay on top of your daily budget with instant balance tracking.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <button class="btn btn-accent px-4 py-2.5" onclick="window.location.href='register.html'">
+                            Start Tracking Now
+                        </button>
+        
+                        <a href="#About" class="btn btn-outline-light px-4 py-2.5" style="border-radius: 10px;">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-img-wrapper">
+                        <img src="./images/USCoinsChart.webp" alt="Smart Expense Tracker Preview">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section-divider" id="About">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">About <span class="gradient-text">Smart Expense</span> Tracker</h2>
+                <p class="about-description">
+                    Smart Expense Tracker is a simple and user-friendly web application
+                    designed to help you manage your daily finances efficiently.
+                    Track your income, monitor expenses, and stay in control of your budget
+                    with an easy-to-use interface.
+                </p>
+            </div>
+
+    
+            <div class="row g-4 mt-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card"
+                        data-title="Track Income 💰"
+                        data-description="You can easily add and manage your income records. Enter your salary or any other income source and track all your earnings in one place.">
+                        <div class="feature-icon">💰</div>
+                        <h4>Track Income</h4>
+                        <p>Add and manage all your income records easily.</p>
+                        <span class="click-hint">Click for details →</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card"
+                        data-title="Track Expenses 💸"
+                        data-description="You can record your daily expenses by entering the amount, description, category and date. You can also edit and delete your expense records whenever needed.">
+                        <div class="feature-icon">💸</div>
+                        <h4>Track Expenses</h4>
+                        <p>Keep your daily expenses organized in one place.</p>
+                        <span class="click-hint">Click for details →</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card"
+                        data-title="Balance Summary 📊"
+                        data-description="View your total income, total expenses and available balance instantly. The balance is automatically calculated based on your transactions.">
+                        <div class="feature-icon">📊</div>
+                        <h4>Balance Summary</h4>
+                        <p>View your total income, expense and balance instantly.</p>
+                        <span class="click-hint">Click for details →</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card feature-card"
+                        data-title="Secure Storage 💾"
+                        data-description="Your transaction details are stored in browser LocalStorage. This helps you keep your records even after refreshing the page.">
+                        <div class="feature-icon">💾</div>
+                        <h4>Secure Storage</h4>
+                        <p>Your transaction data is stored using LocalStorage.</p>
+                        <span class="click-hint">Click for details →</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlights-bar text-center">
+                ✔ Easy to Use &nbsp;•&nbsp;
+                ✔ Fast Performance &nbsp;•&nbsp;
+                ✔ Search & Filter Transactions &nbsp;•&nbsp;
+                ✔ Edit & Delete Records &nbsp;•&nbsp;
+                ✔ Secure Local Storage
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="featureModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body py-4">
+                    <p id="modalDescription" class="mb-0 text-light"></p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-accent" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-divider" id="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Contact <span class="gradient-text">Us</span></h2>
+                <p style="color: #94a3b8; max-width: 500px; margin: 10px auto 0;">
+                    Have any questions or suggestions? We'd love to hear from you.
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <form id="contactForm" class="contact-form">
+                    <div class="contact-field">
+                        <label class="contact-label" for="name">Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                        <p id="nameError" class="nameErr"></p>
+                    </div>
+
+                    <div class="contact-field">
+                        <label class="contact-label" for="email">Email</label>
+                        <input type="email" id="email" placeholder="Enter your mail-id">
+                        <p id="emailError" class="emailErr"></p>
+                    </div>
+
+                    <div class="contact-field">
+                        <label class="contact-label" for="message">Message</label>
+                        <textarea id="message" rows="4" placeholder="Enter your message"></textarea>
+                        <p id="messageError" class="msgErr"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-accent w-100 py-2.5 mt-2">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            © 2026 Smart Expense Tracker. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="./js/contact.js"></script>
+    <script src="./js/home.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

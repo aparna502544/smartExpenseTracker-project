@@ -1,0 +1,473 @@
+/* Register & Login Card Styling */
+body.bg-dark {
+    background-color: #111827 !important;
+    color: #f9fafb;
+}
+
+.card {
+    background-color: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    color: #f9fafb;
+}
+
+.form-label {
+    color: #e5e7eb;
+    font-weight: 500;
+}
+
+.form-control {
+    background-color: #111827;
+    border: 1px solid #4b5563;
+    color: #ffffff;
+}
+
+.form-control::placeholder {
+    color: #9ca3af;
+}
+
+.form-control:focus {
+    background-color: #111827;
+    border-color: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+.nameErr,
+.emailErr,
+.passErr,
+.confirnErr {
+    color: #f87171;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   EXPENSE DASHBOARD — HOME THEME MATCH
+   ========================================= */
+body.exp-dashboard {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    background-color: #090d16 !important;
+    color: #f8fafc !important;
+    padding-top: 76px !important;
+    padding-bottom: 80px !important;
+    overflow-x: hidden;
+}
+
+.exp-navbar {
+    background: rgba(9, 13, 22, 0.88) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 13px 0;
+}
+
+.exp-navbar .navbar-brand {
+    font-weight: 800;
+    color: #ffffff !important;
+    letter-spacing: -0.3px;
+}
+
+.exp-home-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 7px 15px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.exp-home-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.exp-dashboard .logout-btn {
+    background: rgba(239, 68, 68, 0.14) !important;
+    border: 1px solid rgba(239, 68, 68, 0.35) !important;
+    color: #f87171 !important;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 7px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.exp-dashboard .logout-btn:hover {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+}
+
+.exp-wrapper {
+    max-width: 1120px;
+    margin-top: 28px;
+}
+
+.exp-badge {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34d399;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 13px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.exp-dashboard .page-title {
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 24px;
+}
+
+.exp-grad {
+    background: linear-gradient(90deg, #34d399, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Summary Cards */
+.exp-dashboard .summary-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.exp-dashboard .summary-card {
+    background: rgba(17, 24, 39, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 18px !important;
+    padding: 22px 24px !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.exp-dashboard .summary-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+.exp-dashboard .summary-card h5 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.exp-dashboard .summary-card h2 {
+    font-weight: 800;
+    font-size: 1.95rem;
+    margin: 0;
+}
+
+.exp-balance h2 { color: #38bdf8 !important; }
+.exp-income h2 { color: #34d399 !important; }
+.exp-expense h2 { color: #fb7185 !important; }
+
+/* Add Transaction Box */
+.exp-dashboard .transaction-box {
+    background: rgba(17, 24, 39, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    padding: 28px !important;
+    margin-bottom: 26px;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4);
+}
+
+.exp-dashboard .transaction-box h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.exp-dashboard #expenseForm {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 20px;
+    align-items: end;
+}
+
+@media (max-width: 900px) {
+    .exp-dashboard #expenseForm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .exp-dashboard #expenseForm {
+        grid-template-columns: 1fr;
+    }
+}
+
+.exp-dashboard .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 7px;
+}
+
+.exp-dashboard .form-group input,
+.exp-dashboard .form-group select,
+.exp-dashboard .filter-section input,
+.exp-dashboard .filter-section select,
+.exp-dashboard .budget-form input {
+    width: 100%;
+    background: rgba(9, 13, 22, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 12px !important;
+    padding: 11px 14px !important;
+    color: #ffffff !important;
+    font-size: 0.94rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exp-dashboard .form-group input::placeholder,
+.exp-dashboard .filter-section input::placeholder,
+.exp-dashboard .budget-form input::placeholder {
+    color: #64748b;
+}
+
+.exp-dashboard .form-group input:focus,
+.exp-dashboard .form-group select:focus,
+.exp-dashboard .filter-section input:focus,
+.exp-dashboard .filter-section select:focus,
+.exp-dashboard .budget-form input:focus {
+    outline: none !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
+}
+
+.exp-dashboard input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.exp-submit-wrap {
+    display: flex;
+    align-items: flex-end;
+}
+
+.exp-dashboard .add-btn,
+.exp-dashboard #saveBudget {
+    width: 100%;
+    background: linear-gradient(135deg, #10b981, #06b6d4) !important;
+    color: #042f2e !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 11px 20px !important;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exp-dashboard .add-btn:hover,
+.exp-dashboard #saveBudget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(16, 185, 129, 0.3);
+}
+
+/* Filter Row */
+.exp-dashboard .filter-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.exp-dashboard .filter-section input {
+    flex: 1 1 280px;
+}
+
+.exp-dashboard .filter-section select {
+    flex: 0 0 190px;
+}
+
+/* Table */
+.exp-dashboard .table-container {
+    background: rgba(17, 24, 39, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 18px !important;
+    overflow-x: auto;
+    margin-bottom: 28px;
+}
+
+.exp-dashboard .table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    margin: 0;
+}
+
+.exp-dashboard .table-container th {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #94a3b8 !important;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 15px 18px !important;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.exp-dashboard .table-container td {
+    padding: 14px 18px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    color: #e2e8f0 !important;
+    font-size: 0.93rem;
+}
+
+.exp-dashboard .table-container tr:hover td {
+    background: rgba(255, 255, 255, 0.025) !important;
+}
+
+/* More Features & Budget */
+.exp-dashboard .more-features {
+    margin-bottom: 22px;
+}
+
+.exp-more-btn {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+    color: #34d399 !important;
+    font-weight: 600 !important;
+    border-radius: 11px !important;
+    padding: 10px 18px !important;
+}
+
+.exp-dashboard .features-menu {
+    display: none;
+    margin-top: 10px;
+}
+
+.exp-dashboard #budgetOption {
+    background: rgba(17, 24, 39, 0.9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #f8fafc !important;
+    padding: 10px 18px;
+    border-radius: 11px;
+    font-weight: 600;
+}
+
+.exp-dashboard #budgetOption:hover {
+    border-color: #10b981 !important;
+}
+
+.exp-dashboard .budget-section {
+    display: none;
+    background: rgba(17, 24, 39, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    padding: 28px !important;
+    margin-bottom: 30px;
+}
+
+.exp-dashboard .budget-section h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.exp-dashboard #currentMonth {
+    color: #34d399;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+.exp-dashboard .budget-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 440px;
+    margin-bottom: 24px;
+}
+
+.exp-dashboard .budget-form input {
+    flex: 1;
+}
+
+.exp-dashboard .budget-form #saveBudget {
+    width: auto;
+}
+
+.exp-dashboard .budget-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.exp-dashboard .budget-details > div {
+    background: rgba(9, 13, 22, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.exp-dashboard .budget-details h5 {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.exp-dashboard .budget-details h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.exp-hr {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.exp-history-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.exp-dashboard .progress {
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+/* Charts */
+.exp-dashboard .charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+.exp-dashboard .chart-box {
+    background: rgba(17, 24, 39, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    padding: 24px !important;
+    text-align: center;
+}
+
+.exp-dashboard .chart-box h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 18px;
+}
+
+.exp-dashboard .chart-box canvas {
+    max-height: 280px;
+    margin: 0 auto;
+}
